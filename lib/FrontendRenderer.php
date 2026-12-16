@@ -281,13 +281,24 @@ final class FrontendRenderer
             : '';
 
         $title = rex_escape((string) $knowledgebase->getValue('title'));
+        $subtitle = $knowledgebase->getSubtitle();
+        $subtitleHtml = '' !== $subtitle ? '<p class="kb-app__subtitle">' . rex_escape($subtitle) . '</p>' : '';
         $description = trim((string) $knowledgebase->getValue('description'));
+        // Gleicher Text wie der Untertitel: nur einmal ausgeben
+        if ('' !== $description && mb_strtolower($description) === mb_strtolower($subtitle)) {
+            $description = '';
+        }
         $descriptionHtml = '' !== $description ? '<p class="kb-app__description">' . rex_escape($description) . '</p>' : '';
         $headerLogoHtml = self::renderHeaderLogo($knowledgebase);
         $usesCleanProfile = KnowledgebaseUrl::hasProfile($knowledgebase->getId());
         $searchFormAction = $usesCleanProfile ? KnowledgebaseUrl::getSearchBaseUrl($knowledgebase->getId()) : $basePath;
         $searchFieldName = $usesCleanProfile ? 'q' : $searchParam;
         $eyebrow = FrontendI18n::msg('knowledgebase_eyebrow', 'Knowledge Base');
+        // Überzeile (Frontend-Texte, für alle Wissensbasen gleich) nicht wiederholen, wenn Untertitel
+        // oder Beschreibung denselben Text tragen
+        $eyebrowHtml = in_array(mb_strtolower($eyebrow), [mb_strtolower($subtitle), mb_strtolower($description)], true)
+            ? ''
+            : '<div class="kb-app__eyebrow">' . rex_escape($eyebrow) . '</div>';
         $glossaryBadgeLabel = FrontendI18n::msg('knowledgebase_nav_glossary_badge', 'A-Z');
         $suggestUnavailable = FrontendI18n::msg('knowledgebase_suggest_unavailable', 'Autosuggest momentan nicht verfuegbar.');
         $suggestEmpty = FrontendI18n::msg('knowledgebase_suggest_empty', 'Keine Vorschlaege gefunden.');
@@ -326,8 +337,9 @@ final class FrontendRenderer
             . '<div class="kb-app__hero-brand">'
             . $headerLogoHtml
             . '<div class="kb-app__hero-copy">'
-            . '<div class="kb-app__eyebrow">' . rex_escape($eyebrow) . '</div>'
+            . $eyebrowHtml
             . '<div class="kb-app__title uk-margin-remove">' . $title . '</div>'
+            . $subtitleHtml
             . $descriptionHtml
             . '</div>'
             . '</div>'
@@ -653,6 +665,15 @@ final class FrontendRenderer
             . '</div>';
     }
 
+    /** „Kapitel“ – mit Nummer, wenn das Badge des Artikels eine Kapitelnummer ist (z. B. „Kapitel 7“) */
+    private static function articleMetaLabel(\rex_data_knowledgebase_article $article): string
+    {
+        $label = FrontendI18n::msg('knowledgebase_article_label', 'Kapitel');
+        $badge = trim((string) $article->getValue('nav_badge'));
+
+        return preg_match('/^\d+(\.\d+)*$/', $badge) ? $label . ' ' . $badge : $label;
+    }
+
     private static function renderGlossaryIndex(\rex_data_knowledgebase $knowledgebase, string $glossaryParam): string
     {
         $terms = GlossaryService::getTermsForKnowledgebase($knowledgebase->getId());
@@ -861,7 +882,7 @@ final class FrontendRenderer
         $articleHtml = '<article class="kb-app__article">'
             . $breadcrumbs
             . $editButton
-            . '<div class="kb-app__article-meta">' . rex_escape(FrontendI18n::msg('knowledgebase_article_label', 'Kapitel')) . '</div>'
+            . '<div class="kb-app__article-meta">' . rex_escape(self::articleMetaLabel($article)) . '</div>'
             . '<h1 class="kb-app__article-title">' . rex_escape((string) $article->getValue('title')) . '</h1>'
             . $chapterMenu
             . $introHtml

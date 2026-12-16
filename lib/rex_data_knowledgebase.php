@@ -139,6 +139,12 @@ class rex_data_knowledgebase extends rex_yform_manager_dataset
     /**
      * @return 'classic'|'compact'|'focus'|'handbook'|'handbook_menu'
      */
+    /** Untertitel unter dem Titel (alle Layouts), leer wenn nicht gesetzt oder Feld noch nicht angelegt */
+    public function getSubtitle(): string
+    {
+        return trim((string) $this->getOptionalValue('subtitle'));
+    }
+
     public function getLayoutMode(): string
     {
         $mode = trim((string) $this->getOptionalValue('layout_mode'));

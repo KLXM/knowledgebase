@@ -106,6 +106,14 @@
     font-size: clamp(1.4rem, 2.8vw, 2rem);
 }
 
+.kb-app__subtitle {
+    max-width: 42rem;
+    margin: 0.2rem 0 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
 .kb-app__description {
     max-width: 42rem;
     margin: 0.45rem 0 0;
@@ -968,6 +976,11 @@
 .kb-app--layout-compact .kb-app__title {
     font-size: clamp(1.05rem, 2vw, 1.3rem);
     line-height: 1.2;
+}
+
+.kb-app--layout-compact .kb-app__subtitle {
+    margin-top: 0.1rem;
+    font-size: 0.88rem;
 }
 
 .kb-app--layout-compact .kb-app__search-panel {
@@ -1970,6 +1983,167 @@
     font-size: 0.6em;
     font-weight: 700;
     line-height: 1;
+}
+
+/* Überschriften-Ebenen deutlich unterscheiden: nur Ebene 2 (Abschnitt) trägt die Linie,
+   Ebene 3/4 sind kleiner und halbfett – auch Überschriften im Fließtext */
+.kb-app__article h2.kb-chapter-nav__heading {
+    font-size: 1.85rem;
+    line-height: 1.25;
+}
+
+.kb-chapter-nav--heading-line h3.kb-chapter-nav__heading,
+.kb-chapter-nav--heading-line h4.kb-chapter-nav__heading {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.kb-chapter-nav:has(> h3.kb-chapter-nav__heading),
+.kb-chapter-nav:has(> h4.kb-chapter-nav__heading) {
+    margin-top: 1.5rem;
+}
+
+/* Ebene 3 (Kapitel-Element): Unterabschnitt */
+.kb-app__article h3.kb-chapter-nav__heading {
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* Überschriften im Fließtext eine Stufe darunter */
+.kb-app__article-body h3:not([class]),
+.kb-app__article h4.kb-chapter-nav__heading {
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.kb-app__article-body h3:not([class]) {
+    margin-top: 1.6em;
+}
+
+.kb-app__article-body h4:not([class]) {
+    margin-top: 1.4em;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* =====================================================================
+   Element „KB Tipp-Kasten“: hervorgehobener Kasten mit nummerierten Tipps
+   ===================================================================== */
+.kb-tip-box {
+    margin: 1.5rem 0 2rem;
+    padding: 1.5rem 1.75rem;
+    border-left: 4px solid var(--kb-accent-text);
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--kb-accent) 7%, #fff);
+}
+
+.kb-tip-box__label {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    margin-bottom: 0.4rem;
+    color: var(--kb-accent-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.kb-tip-box__icon {
+    flex: none;
+    font-size: 1.3rem;
+}
+
+.kb-app__article .kb-tip-box__title {
+    margin: 0 0 0.4rem;
+    color: var(--kb-accent-text);
+    font-size: 1.35rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.kb-tip-box__intro {
+    margin: 0 0 1rem;
+    color: var(--kb-muted);
+}
+
+.kb-tip-box__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: kb-tip;
+}
+
+.kb-tip-box__item {
+    position: relative;
+    padding: 1rem 0 1rem 3rem;
+    border-top: 1px solid var(--kb-accent-line);
+}
+
+.kb-tip-box__item::before {
+    content: counter(kb-tip);
+    counter-increment: kb-tip;
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--kb-accent-text);
+    color: #fff;
+    font-weight: 700;
+}
+
+.kb-app__article .kb-tip-box__item-title {
+    margin: 0.2rem 0 0.4rem;
+    color: var(--kb-accent-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.kb-tip-box__item-text > :last-child,
+.kb-tip-box__outro > :last-child {
+    margin-bottom: 0;
+}
+
+.kb-tip-box__outro {
+    padding-top: 1rem;
+    border-top: 1px solid var(--kb-accent-line);
+}
+
+@media (max-width: 639px) {
+    .kb-tip-box {
+        padding: 1.25rem 1rem;
+    }
+
+    .kb-tip-box__item {
+        padding-left: 0;
+    }
+
+    .kb-tip-box__item::before {
+        position: static;
+        width: 1.75rem;
+        height: 1.75rem;
+        margin-bottom: 0.4rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (forced-colors: active) {
+    .kb-tip-box {
+        border: 1px solid CanvasText;
+    }
+
+    .kb-tip-box__item::before {
+        border: 1px solid CanvasText;
+    }
 }
 
 /* =====================================================================

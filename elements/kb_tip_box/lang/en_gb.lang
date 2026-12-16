@@ -1,0 +1,14 @@
+kb_tip_box_label = KB tip box
+kb_tip_box_description = Highlighted box with numbered tips, e.g. "Tips from practice". Icon and numbers come from the design – please do not enter emojis.
+kb_tip_box_group_content = Content
+kb_tip_box_field_label = Label line
+kb_tip_box_field_label_notice = Small line above the heading. Leave empty if not wanted.
+kb_tip_box_field_title = Heading
+kb_tip_box_field_heading_level = Heading level
+kb_tip_box_field_intro = Introduction (optional)
+kb_tip_box_field_items = Tips
+kb_tip_box_field_items_add = Add tip
+kb_tip_box_field_item_title = Tip title
+kb_tip_box_field_item_title_notice = Without "Tip 1:" – the box numbers the tips itself.
+kb_tip_box_field_item_text = Text
+kb_tip_box_field_outro = Closing text (optional)
