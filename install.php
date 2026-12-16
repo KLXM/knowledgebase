@@ -104,6 +104,40 @@ if (is_string($tablesetContent) && '' !== $tablesetContent) {
     }
 }
 
+// Untertitel (0.9.22): Der Import ändert die Reihenfolge bestehender Felder nicht, das neue Feld käme
+// sonst irgendwo dazwischen. Einmalig direkt hinter Titel/Slug setzen, die übrige Reihenfolge bleibt.
+if (!$addon->getConfig('subtitle_placed', false)) {
+    $kbFields = rex_sql::factory()->getArray(
+        'SELECT id, name FROM ' . rex::getTable('yform_field') . ' WHERE table_name = ? ORDER BY prio, id',
+        [rex::getTable('knowledgebase')],
+    );
+    $subtitleField = null;
+    $otherFields = [];
+    foreach ($kbFields as $kbField) {
+        if ('subtitle' === $kbField['name'] && null === $subtitleField) {
+            $subtitleField = $kbField;
+        } else {
+            $otherFields[] = $kbField;
+        }
+    }
+    if (null !== $subtitleField) {
+        $names = array_column($otherFields, 'name');
+        $anchor = array_search('slug', $names, true);
+        if (false === $anchor) {
+            $anchor = array_search('title', $names, true);
+        }
+        array_splice($otherFields, false === $anchor ? 0 : (int) $anchor + 1, 0, [$subtitleField]);
+        foreach ($otherFields as $index => $kbField) {
+            rex_sql::factory()->setQuery(
+                'UPDATE ' . rex::getTable('yform_field') . ' SET prio = ? WHERE id = ?',
+                [$index + 1, $kbField['id']],
+            );
+        }
+        rex_yform_manager_table::deleteCache();
+        $addon->setConfig('subtitle_placed', true);
+    }
+}
+
 rex_sql_table::get(rex::getTable('knowledgebase'))
     ->ensureIndex(new rex_sql_index('knowledgebase_slug', ['slug'], rex_sql_index::UNIQUE))
     ->ensureIndex(new rex_sql_index('knowledgebase_online', ['online']))

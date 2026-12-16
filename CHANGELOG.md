@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.9.22] - 2026-12-16
+
+### Neu
+- **Untertitel für Wissensbasen** (neues Feld unter dem Titel):
+  - Der Untertitel steht in allen Layouts unter dem Titel, im Layout „Kompakt“ etwas kleiner.
+  - Bei bestehenden Installationen setzt das Update das Feld einmalig direkt hinter Titel und Slug, die übrige Reihenfolge der Felder bleibt.
+- **Element „KB Tipp-Kasten“:** nummerierte Tipps, mit Symbol statt Emoji.
+
+### Verbessert
+- **Beschreibung** steht unter Titel und Untertitel, in allen Layouts außer „Kompakt“ (wie bisher). Der Hinweis im Formular sagt das jetzt.
+- **Keine doppelten Texte im Kopf:**
+  - Die Überzeile (Frontend-Texte, „Wissensbasis“) entfällt, wenn Untertitel oder Beschreibung genau denselben Text tragen.
+  - Eine Beschreibung, die dem Untertitel entspricht, wird nur einmal ausgegeben.
+- **Kopf des Beitrags:** „Kapitel N“, wenn das Badge des Beitrags eine Kapitelnummer ist.
+- **Überschriften-Ebenen** im Beitrag sind deutlicher unterschieden: Nur Ebene 2 trägt die Linie, Ebene 3/4 sind kleiner und halbfett, auch im Fließtext.
+
 ## [0.9.21] - 2026-11-09
 
 ### Neu

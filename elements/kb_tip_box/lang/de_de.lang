@@ -1,0 +1,14 @@
+kb_tip_box_label = KB Tipp-Kasten
+kb_tip_box_description = Hervorgehobener Kasten mit nummerierten Tipps, z. B. „Tipps aus der Praxis“. Symbol und Nummern kommen aus der Gestaltung – bitte keine Emojis eintragen.
+kb_tip_box_group_content = Inhalt
+kb_tip_box_field_label = Hinweiszeile
+kb_tip_box_field_label_notice = Kleine Zeile über der Überschrift. Leer lassen, wenn nicht gewünscht.
+kb_tip_box_field_title = Überschrift
+kb_tip_box_field_heading_level = Ebene der Überschrift
+kb_tip_box_field_intro = Einleitung (optional)
+kb_tip_box_field_items = Tipps
+kb_tip_box_field_items_add = Tipp hinzufügen
+kb_tip_box_field_item_title = Titel des Tipps
+kb_tip_box_field_item_title_notice = Ohne „Tipp 1:“ – die Nummer setzt der Kasten selbst.
+kb_tip_box_field_item_text = Text
+kb_tip_box_field_outro = Abschluss (optional)
