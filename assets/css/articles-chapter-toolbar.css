@@ -7,12 +7,12 @@
   --kb-chapter-label-color: #3b2a0a;
 }
 
-body.rex-theme-dark #rex-page-knowledgebase-articles {
+body.rex-theme-dark#rex-page-knowledgebase-articles {
   --kb-chapter-toolbar-bg: #3a3020;
 }
 
 @media (prefers-color-scheme: dark) {
-  body.rex-has-theme:not(.rex-theme-light) #rex-page-knowledgebase-articles {
+  body.rex-has-theme:not(.rex-theme-light)#rex-page-knowledgebase-articles {
     --kb-chapter-toolbar-bg: #3a3020;
   }
 }
@@ -109,13 +109,13 @@ body.rex-theme-dark #rex-page-knowledgebase-articles {
   background-image: linear-gradient(to right, rgba(30, 135, 240, 0.04), rgba(30, 135, 240, 0));
 }
 
-body.rex-theme-dark #rex-page-knowledgebase-articles {
+body.rex-theme-dark#rex-page-knowledgebase-articles {
   --kb-article-list-line: #3a4654;
   --kb-article-list-subtle: #9fb0c2;
 }
 
 @media (prefers-color-scheme: dark) {
-  body.rex-has-theme:not(.rex-theme-light) #rex-page-knowledgebase-articles {
+  body.rex-has-theme:not(.rex-theme-light)#rex-page-knowledgebase-articles {
     --kb-article-list-line: #3a4654;
     --kb-article-list-subtle: #9fb0c2;
   }

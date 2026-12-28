@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KLXM/knowledgebase/assets/banner.png" alt="knowledgebase – Wissensbasen mit Kapiteln, Inhaltsverzeichnis, Suche und Glossar">
+</p>
+
 # Knowledge Base
 
 Ein REDAXO-Add-on zur Verwaltung und Ausgabe strukturierter Wissensinhalte mit Artikeln, Glossar, Suche und interaktiven Bildern.
@@ -8,6 +12,20 @@ Ein REDAXO-Add-on zur Verwaltung und Ausgabe strukturierter Wissensinhalte mit A
 - Frontend-Unterstützung: aktuell UIKit
 - Weitere Frontend-Frameworks: geplant
 - Eine spätere Überführung zu FriendsOfREDAXO ist nicht ausgeschlossen
+
+## Builder 1.x und 2
+
+Die Inhalte der Beiträge werden mit dem [Builder](https://github.com/FriendsOfREDAXO/builder) bearbeitet. Ab Version 0.9.23 liest die Knowledgebase das Datenformat von Builder 1.x und Builder 2 – Kapitelanker, Inhaltsverzeichnis, Kapitel-Links und Suche funktionieren mit beiden.
+
+Kapitelanker sind im Editor orange markiert: In der Ansicht mit Kopfzeilen als orange Bezeichnung, im Kompaktmodus von Builder 2 als orange Werkzeugleiste mit orangem Rahmen.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KLXM/knowledgebase/assets/kapitelanker.png" alt="Kapitelanker im Kompaktmodus: über dem Kapitel 1.1 Erste Schritte schwebt eine orange Werkzeugleiste, das Element hat einen orangen Rahmen" width="640">
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/KLXM/knowledgebase/assets/kapitelanker-leisten.png" alt="Kapitelanker in der Ansicht mit Kopfzeilen: getönter Kopf mit oranger Kante und der Bezeichnung KB Kapitelanker als orange Pille" width="640">
+</p>
 
 ## Funktionsumfang
 
