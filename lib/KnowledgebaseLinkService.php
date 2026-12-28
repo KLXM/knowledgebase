@@ -127,12 +127,12 @@ final class KnowledgebaseLinkService
                 continue;
             }
 
-            $type = trim((string) ($slice['type'] ?? ''));
+            $type = trim((string) ($slice['module'] ?? $slice['type'] ?? ''));
             if ('kb_chapter_nav' !== $type) {
                 continue;
             }
 
-            $data = $slice['data'] ?? null;
+            $data = is_array($slice['data'] ?? null) ? array_replace($slice['data'], is_array($slice['tunes'] ?? null) ? $slice['tunes'] : []) : null; // builder 2: tunes next to data
             if (!is_array($data)) {
                 continue;
             }
@@ -152,7 +152,7 @@ final class KnowledgebaseLinkService
             $anchors[] = [
                 'title' => $title,
                 'anchor' => $anchor,
-                'slice' => (string) ($slice['id'] ?? ''),
+                'slice' => (string) ($slice['uid'] ?? $slice['id'] ?? ''),
                 'level' => in_array($level, ['h2', 'h3', 'h4'], true) ? $level : 'h2',
                 'badge' => FrontendRenderer::chapterBadgeText($data),
             ];

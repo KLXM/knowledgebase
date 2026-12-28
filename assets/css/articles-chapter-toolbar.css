@@ -1,27 +1,44 @@
-/* Knowledgebase backend: Kapitelmarken im Content-Builder schneller erkennbar */
+/* Knowledgebase backend: Kapitelmarken im Content-Builder schneller erkennbar
+   (getönter Kopf mit orangefarbener Kante, Bezeichnung als gut lesbare Pille) */
 #rex-page-knowledgebase-articles {
-  --kb-chapter-toolbar-bg: rgba(240, 173, 78, 0.92);
-  --kb-chapter-label-bg: rgba(59, 42, 10, 0.25);
+  --kb-chapter-accent: #f0ad4e;
+  --kb-chapter-toolbar-bg: #fcefdc;
+  --kb-chapter-label-bg: #f0ad4e;
+  --kb-chapter-label-color: #3b2a0a;
 }
 
 body.rex-theme-dark #rex-page-knowledgebase-articles {
-  --kb-chapter-toolbar-bg: rgba(240, 173, 78, 0.9);
-  --kb-chapter-label-bg: rgba(42, 30, 9, 0.35);
+  --kb-chapter-toolbar-bg: #3a3020;
 }
 
 @media (prefers-color-scheme: dark) {
   body.rex-has-theme:not(.rex-theme-light) #rex-page-knowledgebase-articles {
-    --kb-chapter-toolbar-bg: rgba(240, 173, 78, 0.9);
-    --kb-chapter-label-bg: rgba(42, 30, 9, 0.35);
+    --kb-chapter-toolbar-bg: #3a3020;
   }
 }
 
-#rex-page-knowledgebase-articles .content-builder-slice[data-slice-type="kb_chapter_nav"] > .slice-toolbar {
+#rex-page-knowledgebase-articles .yform-content-builder:not(.compact-mode) .content-builder-slice[data-slice-type="kb_chapter_nav"] > .slice-toolbar,
+#rex-page-knowledgebase-articles .content-builder-slice.cb-is-editing[data-slice-type="kb_chapter_nav"] > .slice-toolbar {
   background: var(--kb-chapter-toolbar-bg);
+  box-shadow: inset 4px 0 0 var(--kb-chapter-accent);
 }
 
 #rex-page-knowledgebase-articles .content-builder-slice[data-slice-type="kb_chapter_nav"] > .slice-toolbar .slice-label {
+  flex: 0 1 auto;
+  padding: 2px 10px;
+  border-radius: 999px;
   background: var(--kb-chapter-label-bg);
+  color: var(--kb-chapter-label-color);
+  font-weight: 600;
+}
+
+#rex-page-knowledgebase-articles .content-builder-slice[data-slice-type="kb_chapter_nav"] > .slice-toolbar .slice-label .fa {
+  color: inherit;
+}
+
+/* Abstand zu den Knöpfen, da die Pille nicht mehr die ganze Breite füllt */
+#rex-page-knowledgebase-articles .yform-content-builder:not(.compact-mode) .content-builder-slice[data-slice-type="kb_chapter_nav"] > .slice-toolbar .slice-label {
+  margin-right: auto;
 }
 
 #rex-page-knowledgebase-articles {
@@ -154,4 +171,26 @@ body.rex-theme-dark #rex-page-knowledgebase-articles {
 .kb-chapter-nav--heading-line .kb-chapter-nav__heading--numbered > .kb-chapter-nav__title {
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Kompaktmodus: Kapitelanker mit oranger Bubble und orangem Rahmen statt der Schiefer-Bubble des Builders */
+#rex-page-knowledgebase-articles .content-builder-slice[data-slice-type="kb_chapter_nav"] {
+  --cb-bubble-bg: var(--kb-chapter-accent);
+  --cb-bubble-color: var(--kb-chapter-label-color);
+  --cb-bubble-muted: var(--kb-chapter-label-color);
+  --cb-bubble-hover: rgba(59, 42, 10, 0.14);
+  --cb-bubble-accent: #324050;
+  --cb-bubble-accent-hover: #3c4d60;
+  --cb-bubble-online: var(--kb-chapter-label-color);
+  --cb-bubble-outline: var(--kb-chapter-accent);
+}
+
+#rex-page-knowledgebase-articles .content-builder-slice[data-slice-type="kb_chapter_nav"] .btn-slice-edit {
+  color: #fff;
+}
+
+/* in der Bubble ist sie selbst orange, die Pille wäre doppelt */
+#rex-page-knowledgebase-articles .yform-content-builder.compact-mode .content-builder-slice:not(.cb-is-editing)[data-slice-type="kb_chapter_nav"] > .slice-toolbar .slice-label {
+  padding: 0 8px 0 0;
+  background: transparent;
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.9.23] - 2026-12-28
+
+### Neu
+- **Bereit für Builder 2:** Kapitelanker, Inhaltsverzeichnis, Kapitel-Links und Suche lesen das neue Datenformat von Builder 2 (`module`, `uid`, `tunes`). Builder 1.x wird weiter unterstützt.
+
+### Verbessert
+- **Kapitelanker im Editor gut lesbar:** getönter Kopf mit oranger Kante und die Bezeichnung als orange Pille statt dunklem Balken. Im Kompaktmodus von Builder 2 erscheinen die Werkzeuge der Kapitelanker als orange Leiste mit orangem Rahmen ums Element.
+
 ## [0.9.22] - 2026-12-16
 
 ### Neu

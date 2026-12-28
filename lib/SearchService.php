@@ -187,11 +187,11 @@ final class SearchService
                 continue;
             }
 
-            if (trim((string) ($slice['type'] ?? '')) !== 'kb_chapter_nav') {
+            if (trim((string) ($slice['module'] ?? $slice['type'] ?? '')) !== 'kb_chapter_nav') {
                 continue;
             }
 
-            $data = $slice['data'] ?? null;
+            $data = is_array($slice['data'] ?? null) ? array_replace($slice['data'], is_array($slice['tunes'] ?? null) ? $slice['tunes'] : []) : null; // builder 2: tunes next to data
             if (!is_array($data)) {
                 continue;
             }
