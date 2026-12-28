@@ -216,8 +216,16 @@ rex_extension::register(
 
         $setValues = is_array($subject) ? $subject : [];
         $setValues['knowledgebase_id'] = $selectedKnowledgebaseId;
-        if (!$childPagesEnabled) {
-            $setValues['parent_id'] = 0;
+
+        // parent_id only presets the parent of a new article. YForm also uses the set values as a filter when it
+        // loads a record and passes them on in every list link, so a leftover parent_id=0 (from „Hauptseite anlegen“)
+        // would make all subpages impossible to open.
+        if ('add' === rex_request('func', 'string')) {
+            if (!$childPagesEnabled) {
+                $setValues['parent_id'] = 0;
+            }
+        } else {
+            unset($setValues['parent_id']);
         }
 
         return $setValues;
