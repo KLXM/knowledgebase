@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.24] - 2026-12-28
+
+### Behoben
+- **Unterseiten wieder bearbeitbar:** Nach „Hauptseite anlegen“ ließen sich Unterseiten nicht mehr öffnen, weil die Vorgabe „Hauptebene“ in allen Bearbeiten-Links der Liste hängen blieb. Sie gilt jetzt nur noch beim Anlegen; „Unterseite anlegen“ belegt die übergeordnete Seite weiter vor.
+
 ## [0.9.23] - 2026-12-28
 
 ### Neu
